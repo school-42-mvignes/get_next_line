@@ -6,7 +6,7 @@
 /*   By: mvignes <mvignes@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/20 07:46:57 by mvignes           #+#    #+#             */
-/*   Updated: 2025/11/20 08:43:32 by mvignes          ###   ########.fr       */
+/*   Updated: 2025/11/24 09:13:45 by mvignes          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,64 +22,58 @@ size_t	ft_strlen(const char *str)
 	return (i);
 }
 
-void	ft_lstclear(gnt **get, void (*del)(void *))
+char	*ft_substr(char const *s, unsigned int start, size_t len)
 {
-	gnt	*tmp;
-
-	while (*get)
-	{
-		tmp = (*get)->next;
-			del((*get)->line);
-		free(get);
-		*get = tmp;
-	}
-}
-
-void	ft_lstadd_back(gnt **get, gnt *new)
-{
-	gnt	*last;
-
-	if (!get || !new)
-		return ;
-	if (!*get)
-	{
-		*get = new;
-		return ;
-	}
-	while ((*get)->next)
-		(*get) = (*get)->next;
-	last = (*get);
-	last->next = new;
-}
-
-gnt	*ft_lstnew(void *line)
-{
-	gnt	*element;
-
-	element = malloc(sizeof(gnt));
-	if (!element)
-		return (0);
-	element->line = line;
-	element->next = 0;
-	return (element);
-}
-size_t	ft_strlcpy(char *dest, const char *src, size_t size)
-{
+	char	*new;
 	size_t	i;
+	size_t	size;
 
-	i = 0;
-	if (size != 0)
+	if (start > ft_strlen(s))
 	{
-		while (src[i] != '\0' && i < size - 1)
-		{
-			dest[i] = src[i];
-			i++;
-		}
+		new = malloc(sizeof(char) * 1);
+		if (!new)
+			return (NULL);
+		new[0] = '\0';
+		return (new);
 	}
+	if (len > ft_strlen(&s[start]))
+		size = ft_strlen(&s[start]);
 	else
+		size = len;
+	new = malloc(sizeof(char) * (size + 1));
+	if (!new)
+		return (NULL);
+	i = 0;
+	while ((s[start] != '\0') && (i < size))
+		new[i++] = s[start++];
+	new[i] = '\0';
+	return (new);
+}
+
+char	*ft_strjoin(char *s1, char *s2)
+{
+	int		i;
+	int		j;
+	char	*join;
+	int		join_len;
+
+	if (!s1)
 	{
-		return (ft_strlen(src));
+		s1 = malloc(1);
+		s1[0] = '\0';
 	}
-	dest[i] = '\0';
-	return (ft_strlen(src));
+	join_len = ft_strlen(s1) + ft_strlen(s2) + 1;
+	join = malloc(sizeof(char) * join_len);
+	if (!join)
+		return (NULL);
+	i = 0;
+	j = 0;
+	while (s1[i])
+		join[i++] = s1[j++];
+	j = 0;
+	while (i < join_len - 1)
+		join[i++] = s2[j++];
+	join[i] = '\0';
+	free(s1);
+	return (join);
 }
