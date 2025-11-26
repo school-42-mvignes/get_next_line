@@ -6,7 +6,7 @@
 /*   By: mvignes <mvignes@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/20 07:46:54 by mvignes           #+#    #+#             */
-/*   Updated: 2025/11/26 11:02:44 by mvignes          ###   ########.fr       */
+/*   Updated: 2025/11/26 18:10:55 by mvignes          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -42,20 +42,20 @@ char	*ft_stash_new(int fd, char *stash)
 	int		bytes;
 
 	bytes = 1;
+	buffer = malloc(sizeof(char) * (BUFFER_SIZE + 1));
+	if (!buffer)
+		return (NULL);
 	while (check_new_line(stash) == 0 && bytes > 0)
 	{
-		buffer = malloc(sizeof(char) * (BUFFER_SIZE + 1));
-		if (!buffer)
-			return (NULL);
 		bytes = read(fd, buffer, BUFFER_SIZE);
-		if (bytes == -1)
+		if (bytes < 0)
 			return (free(buffer), NULL);
 		buffer[bytes] = '\0';
 		stash = ft_strjoin(stash, buffer);
 		if (!stash)
 			return (free(stash), NULL);
-		free(buffer);
 	}
+	free(buffer);
 	return (stash);
 }
 
@@ -68,8 +68,8 @@ char	*get_next_line(int fd)
 	if (!ft_erreur(fd))
 		return (NULL);
 	stash = ft_stash_new(fd, stash);
-	if (!stash)
-		return (NULL);
+	if (!stash || stash[0] == '\0')
+		return (free(stash), stash = NULL, NULL);
 	line = ft_substr(stash, 0, (ft_strlen_c(stash) + 1));
 	if (!line || line[0] == '\0')
 		return (free(line), NULL);
@@ -81,6 +81,7 @@ char	*get_next_line(int fd)
 		return (NULL);
 	return (line);
 }
+
 /* int	main(void)
 {
 	int		fd;
