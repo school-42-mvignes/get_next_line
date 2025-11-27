@@ -6,7 +6,7 @@
 /*   By: mvignes <mvignes@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/20 07:46:51 by mvignes           #+#    #+#             */
-/*   Updated: 2025/11/26 09:27:44 by mvignes          ###   ########.fr       */
+/*   Updated: 2025/11/27 16:44:18 by mvignes          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,13 +22,16 @@
 #  define BUFFER_SIZE 42
 # endif
 
+// get_next_line
 char	*get_next_line(int fd);
-char	*ft_strjoin(char *s1, char *s2);
+char	*ft_read_and_stash(int fd, char *stash);
+char	*ft_extract_line(char *stash);
+char	*ft_update_stash(char *stash);
+
+// get_next_line_utile
 size_t	ft_strlen(const char *str);
-size_t	ft_strlen_c(const char *str);
-char	*ft_substr(char const *s, unsigned int start, size_t len);
+char	*ft_strchr(const char *s, int c);
 char	*ft_strjoin(char *s1, char *s2);
-int		ft_erreur(int fd);
-char	*ft_stash_new(int fd, char *stash);
+char	*ft_substr(char const *s, unsigned int start, size_t len);
 
 #endif

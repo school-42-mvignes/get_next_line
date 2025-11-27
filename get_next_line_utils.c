@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   get_next_line_utils.c                              :+:      :+:    :+:   */
+/*   get_next_line_utile.c                              :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: mvignes <mvignes@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/11/20 07:46:57 by mvignes           #+#    #+#             */
-/*   Updated: 2025/11/26 09:39:18 by mvignes          ###   ########.fr       */
+/*   Created: 2025/11/26 21:32:18 by mvignes           #+#    #+#             */
+/*   Updated: 2025/11/26 23:18:47 by mvignes          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,20 +24,50 @@ size_t	ft_strlen(const char *str)
 	return (i);
 }
 
-size_t	ft_strlen_c(const char *str)
+char	*ft_strchr(const char *s, int c)
 {
-	size_t	i;
+	int	i;
 
-	if (!str)
-		return (0);
+	if (!s)
+		return (NULL);
 	i = 0;
-	while (str[i] != '\0')
+	while (s[i] != '\0')
 	{
-		if (str[i] == '\n')
-			return (i);
+		if (s[i] == (unsigned char)c)
+			return ((char *)(s + i));
 		i++;
 	}
-	return (i);
+	if (s[i] == (unsigned char)c)
+		return ((char *)(s + i));
+	return (NULL);
+}
+
+char	*ft_strjoin(char *s1, char *s2)
+{
+	int		i;
+	int		j;
+	char	*join;
+
+	if (!s1)
+	{
+		s1 = malloc(1);
+		if (!s1)
+			return (NULL);
+		s1[0] = '\0';
+	}
+	join = malloc(sizeof(char) * (ft_strlen(s1) + ft_strlen(s2) + 1));
+	if (!join)
+		return (free(s1), NULL);
+	i = 0;
+	j = 0;
+	while (s1[j])
+		join[i++] = s1[j++];
+	j = 0;
+	while (s2[j])
+		join[i++] = s2[j++];
+	join[i] = '\0';
+	free(s1);
+	return (join);
 }
 
 char	*ft_substr(char const *s, unsigned int start, size_t len)
@@ -66,32 +96,4 @@ char	*ft_substr(char const *s, unsigned int start, size_t len)
 		new[i++] = s[start++];
 	new[i] = '\0';
 	return (new);
-}
-
-char	*ft_strjoin(char *s1, char *s2)
-{
-	int		i;
-	int		j;
-	char	*join;
-	int		join_len;
-
-	if (!s1)
-	{
-		s1 = malloc(1);
-		s1[0] = '\0';
-	}
-	join_len = ft_strlen(s1) + ft_strlen(s2) + 1;
-	join = malloc(sizeof(char) * join_len);
-	if (!join)
-		return (NULL);
-	i = 0;
-	j = 0;
-	while (s1[i])
-		join[i++] = s1[j++];
-	j = 0;
-	while (i < join_len - 1)
-		join[i++] = s2[j++];
-	join[i] = '\0';
-	free(s1);
-	return (join);
 }

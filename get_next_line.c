@@ -5,97 +5,85 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: mvignes <mvignes@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/11/20 07:46:54 by mvignes           #+#    #+#             */
-/*   Updated: 2025/11/26 18:10:55 by mvignes          ###   ########.fr       */
+/*   Created: 2025/11/26 21:27:52 by mvignes           #+#    #+#             */
+/*   Updated: 2025/11/27 22:13:49 by mvignes          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "get_next_line.h"
 
-char	*check_new_line(char *stash)
-{
-	if (!stash)
-		return (NULL);
-	while (*stash != '\0')
-	{
-		if (*stash == '\n')
-			return (stash);
-		stash++;
-	}
-	return (NULL);
-}
-
-int	ft_erreur(int fd)
-{
-	if (fd < 0)
-		return (0);
-	if (BUFFER_SIZE <= 0)
-		return (0);
-	if (read(fd, NULL, 0) == -1)
-		return (0);
-	return (1);
-}
-
-char	*ft_stash_new(int fd, char *stash)
+char	*ft_read_and_stash(int fd, char *stash)
 {
 	char	*buffer;
 	int		bytes;
 
-	bytes = 1;
 	buffer = malloc(sizeof(char) * (BUFFER_SIZE + 1));
 	if (!buffer)
 		return (NULL);
-	while (check_new_line(stash) == 0 && bytes > 0)
+	bytes = 1;
+	while (!ft_strchr(stash, '\n') && bytes > 0)
 	{
 		bytes = read(fd, buffer, BUFFER_SIZE);
-		if (bytes < 0)
-			return (free(buffer), NULL);
+		if (bytes == -1)
+		{
+			free(stash);
+			free(buffer);
+			return (NULL);
+		}
 		buffer[bytes] = '\0';
 		stash = ft_strjoin(stash, buffer);
-		if (!stash)
-			return (free(stash), NULL);
 	}
 	free(buffer);
 	return (stash);
+}
+
+char	*ft_extract_line(char *stash)
+{
+	char	*newline_pos;
+	int		len;
+
+	if (!stash)
+		return (NULL);
+	newline_pos = ft_strchr(stash, '\n');
+	if (newline_pos)
+		len = newline_pos - stash + 1;
+	else
+		len = ft_strlen(stash);
+	return (ft_substr(stash, 0, len));
+}
+
+char	*ft_update_stash(char *stash)
+{
+	char	*newline_pos;
+	char	*new_stash;
+	int		start_index;
+
+	if (!stash)
+		return (NULL);
+	newline_pos = ft_strchr(stash, '\n');
+	if (!newline_pos)
+		return (free(stash), NULL);
+	if (newline_pos[1] == '\0')
+		return (free(stash), NULL);
+	start_index = newline_pos - stash + 1;
+	new_stash = ft_substr(stash, start_index, ft_strlen(newline_pos + 1));
+	free(stash);
+	return (new_stash);
 }
 
 char	*get_next_line(int fd)
 {
 	static char	*stash;
 	char		*line;
-	char		*tmp;
 
-	if (!ft_erreur(fd))
+	if (fd < 0 || BUFFER_SIZE <= 0)
 		return (NULL);
-	stash = ft_stash_new(fd, stash);
+	stash = ft_read_and_stash(fd, stash);
 	if (!stash || stash[0] == '\0')
 		return (free(stash), stash = NULL, NULL);
-	line = ft_substr(stash, 0, (ft_strlen_c(stash) + 1));
+	line = ft_extract_line(stash);
 	if (!line || line[0] == '\0')
 		return (free(line), NULL);
-	tmp = ft_substr(stash, ft_strlen(line), (ft_strlen(stash)
-				- ft_strlen(line)));
-	free(stash);
-	stash = tmp;
-	if (!*line)
-		return (NULL);
+	stash = ft_update_stash(stash);
 	return (line);
 }
-
-/* int	main(void)
-{
-	int		fd;
-	char	*fichiertest;
-	char	*gnl;
-
-	fichiertest = "fichiertest.txt";
-	fd = open(fichiertest, O_RDONLY);
-	gnl = get_next_line(fd);
-	printf("%d\n" , BUFFER_SIZE);
-	while (gnl)
-	{
-		printf("%s", gnl);
-		free(gnl);
-		gnl = get_next_line(fd);
-	}
-} */
