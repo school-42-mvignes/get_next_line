@@ -6,7 +6,7 @@
 /*   By: mvignes <mvignes@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/26 21:27:52 by mvignes           #+#    #+#             */
-/*   Updated: 2025/11/27 22:13:49 by mvignes          ###   ########.fr       */
+/*   Updated: 2025/11/30 23:32:32 by mvignes          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -39,17 +39,10 @@ char	*ft_read_and_stash(int fd, char *stash)
 
 char	*ft_extract_line(char *stash)
 {
-	char	*newline_pos;
 	int		len;
 
-	if (!stash)
-		return (NULL);
-	newline_pos = ft_strchr(stash, '\n');
-	if (newline_pos)
-		len = newline_pos - stash + 1;
-	else
-		len = ft_strlen(stash);
-	return (ft_substr(stash, 0, len));
+	len = ft_strlen_i(stash);
+	return (ft_substr(stash, 0, len + 1));
 }
 
 char	*ft_update_stash(char *stash)
@@ -61,9 +54,7 @@ char	*ft_update_stash(char *stash)
 	if (!stash)
 		return (NULL);
 	newline_pos = ft_strchr(stash, '\n');
-	if (!newline_pos)
-		return (free(stash), NULL);
-	if (newline_pos[1] == '\0')
+	if (!newline_pos || newline_pos[1] == '\0')
 		return (free(stash), NULL);
 	start_index = newline_pos - stash + 1;
 	new_stash = ft_substr(stash, start_index, ft_strlen(newline_pos + 1));

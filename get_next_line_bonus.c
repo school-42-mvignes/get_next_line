@@ -6,7 +6,7 @@
 /*   By: mvignes <mvignes@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/20 07:47:05 by mvignes           #+#    #+#             */
-/*   Updated: 2025/11/27 22:33:37 by mvignes          ###   ########.fr       */
+/*   Updated: 2025/11/27 22:37:13 by mvignes          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -76,7 +76,7 @@ char	*get_next_line(int fd)
 	static char	*stash[MAX_FD];
 	char		*line;
 
-	if (fd < 0 || BUFFER_SIZE <= 0 || fd > MAX_FD)
+	if (fd < 0 || BUFFER_SIZE <= 0 || fd >= MAX_FD)
 		return (NULL);
 	stash[fd] = ft_read_and_stash(fd, stash[fd]);
 	if (!stash[fd] || stash[fd][0] == '\0')

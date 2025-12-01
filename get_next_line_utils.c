@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   get_next_line_utile.c                              :+:      :+:    :+:   */
+/*   get_next_line_utils.c                              :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: mvignes <mvignes@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/26 21:32:18 by mvignes           #+#    #+#             */
-/*   Updated: 2025/11/26 23:18:47 by mvignes          ###   ########.fr       */
+/*   Updated: 2025/11/29 19:57:18 by mvignes          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,6 +21,22 @@ size_t	ft_strlen(const char *str)
 	i = 0;
 	while (str[i] != '\0')
 		i++;
+	return (i);
+}
+
+size_t	ft_strlen_i(const char *str)
+{
+	size_t	i;
+
+	if (!str)
+		return (0);
+	i = 0;
+	while (str[i] != '\0')
+	{
+		if (str[i] == '\n')
+			return (i);
+		i++;
+	}
 	return (i);
 }
 
